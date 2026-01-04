@@ -19,33 +19,33 @@ The serializer automatically handles backward and forward compatibility, securit
 The package follows a simple yet powerful architecture with clear separation of concerns:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                       Serializer                            │
-│  (Main entry point - singleton or instance-based usage)     │
-├─────────────────────────────────────────────────────────────┤
-│                   SerializerConvention                      │
-│  (Configuration: date format, null handling, hidden keys)   │
-├─────────────────────────────────────────────────────────────┤
-│                    Bridge Interfaces                        │
-│  ┌─────────────────────┐  ┌─────────────────────────────┐  │
-│  │ ItemsListInterface  │  │   StatusCountInterface      │  │
-│  │ (List collections)  │  │   (Status with count)       │  │
-│  └─────────────────────┘  └─────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Supported Types                          │
-│  • Scalars (string, int, float, bool, null)                │
-│  • Arrays (indexed and associative)                         │
-│  • Objects (DTOs, entities, stdClass)                       │
-│  • DateTimeInterface                                        │
-│  • UnitEnum (PHP 8.1+)                                      │
-│  • Nette\Utils\Paginator                                    │
-│  • Baraja\Localization\Translation                          │
-│  • Baraja\EcommerceStandard\DTO\PriceInterface             │
-│  • Objects with __toString() method                         │
-└─────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────┐
+│                        Serializer                         │
+│  (Main entry point - singleton or instance-based usage)   │
+├───────────────────────────────────────────────────────────┤
+│                   SerializerConvention                    │
+│  (Configuration: date format, null handling, hidden keys) │
+├───────────────────────────────────────────────────────────┤
+│                    Bridge Interfaces                      │
+│  ┌─────────────────────┐  ┌───────────────────────────┐  │
+│  │ ItemsListInterface  │  │  StatusCountInterface     │  │
+│  │ (List collections)  │  │  (Status with count)      │  │
+│  └─────────────────────┘  └───────────────────────────┘  │
+└───────────────────────────────────────────────────────────┘
+                             │
+                             ▼
+┌───────────────────────────────────────────────────────────┐
+│                     Supported Types                       │
+│  - Scalars (string, int, float, bool, null)               │
+│  - Arrays (indexed and associative)                       │
+│  - Objects (DTOs, entities, stdClass)                     │
+│  - DateTimeInterface                                      │
+│  - UnitEnum (PHP 8.1+)                                    │
+│  - Nette\Utils\Paginator                                  │
+│  - Baraja\Localization\Translation                        │
+│  - Baraja\EcommerceStandard\DTO\PriceInterface            │
+│  - Objects with __toString() method                       │
+└───────────────────────────────────────────────────────────┘
 ```
 
 ### :gear: Core Components
